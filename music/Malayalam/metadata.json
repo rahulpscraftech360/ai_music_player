@@ -1,0 +1,27 @@
+{
+  "ജിമ്മിക്കി കമ്മൽ": {
+    "romanized": "Jimmikki Kammal",
+    "filename": "Jimmikki_Kammal.mp3",
+    "alternatives": ["Jimikki Kammal", "Jimmiki Kammal"]
+  },
+  "മലരേ": {
+    "romanized": "Malare",
+    "filename": "Malare.mp3",
+    "alternatives": ["Malarae", "Flower"]
+  },
+  "ഉയിരിൽ തൊടും": {
+    "romanized": "Uyiril Thodum",
+    "filename": "Uyiril_Thodum.mp3",
+    "alternatives": ["Uyiril Thodum", "Touch the Soul"]
+  },
+  "കണ്ണാലനെ": {
+    "romanized": "Kannalane",
+    "filename": "Kannalane.mp3",
+    "alternatives": ["Kannaalane", "Dear Eyes"]
+  },
+  "പുത്തൻ പാണ": {
+    "romanized": "Puthan Paana",
+    "filename": "Puthan_Paana.mp3",
+    "alternatives": ["Puthaan Paana", "New Song"]
+  }
+}

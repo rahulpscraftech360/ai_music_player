@@ -1,0 +1,27 @@
+{
+  "முஸ்தபா முஸ்தபா": {
+    "romanized": "Mustafa Mustafa",
+    "filename": "Mustafa_Mustafa.mp3",
+    "alternatives": ["Musthafa", "Mustafa"]
+  },
+  "தில்லானா தில்லானா": {
+    "romanized": "Thillana Thillana",
+    "filename": "Thillana_Thillana.mp3",
+    "alternatives": ["Tillana", "Thillana"]
+  },
+  "என் சுவாசக் காற்றே": {
+    "romanized": "En Swaasak Kaatre",
+    "filename": "En_Swaasak_Kaatre.mp3",
+    "alternatives": ["En Swasa Katre", "My Breath"]
+  },
+  "ரோஜாவே": {
+    "romanized": "Roja",
+    "filename": "Roja.mp3",
+    "alternatives": ["Rojaave", "Rose"]
+  },
+  "கண்ணுக்குள் நிலவு": {
+    "romanized": "Kannukkul Nilavu",
+    "filename": "Kannukkul_Nilavu.mp3",
+    "alternatives": ["Kannukul Nilavu", "Moon in Eyes"]
+  }
+}

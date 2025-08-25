@@ -1,0 +1,22 @@
+{
+  "name": "multilingual-ai-music-player",
+  "version": "1.0.0",
+  "description": "Voice-driven multilingual AI music player with STT and LLM integration",
+  "main": "src/main.py",
+  "scripts": {
+    "start": "python src/main.py",
+    "dev": "python src/main.py --dev",
+    "web": "python src/web/app.py",
+    "test": "pytest tests/"
+  },
+  "keywords": [
+    "music",
+    "ai",
+    "stt",
+    "llm",
+    "multilingual",
+    "voice"
+  ],
+  "author": "",
+  "license": "MIT"
+}

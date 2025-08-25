@@ -1,0 +1,27 @@
+{
+  "ಸಿಂಗಾರವ್ವ": {
+    "romanized": "Singaravva",
+    "filename": "Singaravva.mp3",
+    "alternatives": ["Singara", "Singarava"]
+  },
+  "ಹೂವೊಂದು ಬಾಳಲ್ಲಿದೆ": {
+    "romanized": "Hoovondu Baalallide",
+    "filename": "Hoovondu_Baalallide.mp3",
+    "alternatives": ["Hoovondu", "Huvondu Baalallide"]
+  },
+  "ಕೃಷ್ಣ ನೀ ಬೇಗನೆ ಬಾರೋ": {
+    "romanized": "Krishna Nee Begane Baaro",
+    "filename": "Krishna_Nee_Begane_Baaro.mp3",
+    "alternatives": ["Krishna Nee", "Begane Baaro"]
+  },
+  "ಒಂದು ಬಾರಿ": {
+    "romanized": "Ondu Baari",
+    "filename": "Ondu_Baari.mp3",
+    "alternatives": ["Ondu Bari", "Once"]
+  },
+  "ಎಲ್ಲೆಲ್ಲೋ": {
+    "romanized": "Ellello",
+    "filename": "Ellello.mp3",
+    "alternatives": ["Elle Ello", "Somewhere"]
+  }
+}

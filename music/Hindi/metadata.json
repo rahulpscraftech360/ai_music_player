@@ -1,0 +1,50 @@
+{
+  "खुला आसमान": {
+    "romanized": "Khula Aasman",
+    "filename": "Khula_Aasman.mp3",
+    "alternatives": [
+      "Khula Asmaan",
+      "Khula_Aasman",
+      "Open Sky"
+    ]
+  },
+  "तुम ही हो": {
+    "romanized": "Tum Hi Ho",
+    "filename": "Tum_Hi_Ho.mp3",
+    "alternatives": [
+      "Tum_Hi_Ho",
+      "You Are The One"
+    ]
+  },
+  "चैन्या चैन्या": {
+    "romanized": "Chaiyya Chaiyya",
+    "filename": "Chaiyya_Chaiyya.mp3",
+    "alternatives": [
+      "Chaiya Chaiya",
+      "Chaiyya_Chaiyya"
+    ]
+  },
+  "कल हो ना हो": {
+    "romanized": "Kal Ho Naa Ho",
+    "filename": "Kal_Ho_Naa_Ho.mp3",
+    "alternatives": [
+      "Kal_Ho_Na_Ho",
+      "Tomorrow May Not Come"
+    ]
+  },
+  "दिल से": {
+    "romanized": "Dil Se",
+    "filename": "Dil_Se.mp3",
+    "alternatives": [
+      "Dil_Se",
+      "From the Heart"
+    ]
+  },
+  "Khulla Asmaan": {
+    "romanized": "Khulla Asmaan",
+    "filename": "Khulla_Asmaan.mp3",
+    "alternatives": [
+      "Khulla_Asmaan"
+    ]
+  }
+}

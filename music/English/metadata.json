@@ -1,0 +1,27 @@
+{
+  "Shape of You": {
+    "romanized": "Shape of You",
+    "filename": "Shape_of_You.mp3",
+    "alternatives": ["Shape_of_You"]
+  },
+  "Bohemian Rhapsody": {
+    "romanized": "Bohemian Rhapsody",
+    "filename": "Bohemian_Rhapsody.mp3",
+    "alternatives": ["Bohemian_Rhapsody"]
+  },
+  "Hotel California": {
+    "romanized": "Hotel California",
+    "filename": "Hotel_California.mp3",
+    "alternatives": ["Hotel_California"]
+  },
+  "Imagine": {
+    "romanized": "Imagine",
+    "filename": "Imagine.mp3",
+    "alternatives": []
+  },
+  "Wonderwall": {
+    "romanized": "Wonderwall",
+    "filename": "Wonderwall.mp3",
+    "alternatives": ["Wonder_wall"]
+  }
+}

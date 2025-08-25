@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Music - AI Music Player</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .upload-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .upload-form {
+            margin-top: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .file-input-label {
+            display: block;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-input-label:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .file-selected {
+            margin-top: 10px;
+            color: #4caf50;
+            font-weight: 600;
+        }
+        
+        .alternatives-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .alternatives-input input {
+            flex: 1;
+        }
+        
+        .add-alternative-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        
+        .alternative-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            margin: 5px 5px 5px 0;
+            font-size: 0.9em;
+        }
+        
+        .alternative-tag .remove {
+            margin-left: 8px;
+            color: #f44336;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link:hover {
+            color: #764ba2;
+        }
+        
+        .upload-progress {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Upload Music</h1>
+            <p class="subtitle">Add new songs to your multilingual music library</p>
+        </header>
+
+        <div class="upload-container">
+            <a href="/" class="back-link">← Back to Player</a>
+            
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label for="musicFile">Select Music File</label>
+                    <div class="file-input-wrapper">
+                        <label for="musicFile" class="file-input-label">
+                            Choose Music File (MP3, WAV, FLAC, M4A)
+                        </label>
+                        <input type="file" id="musicFile" name="musicFile" accept=".mp3,.wav,.flac,.m4a,.ogg" required>
+                    </div>
+                    <div id="fileSelected" class="file-selected"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Language</label>
+                    <select id="language" name="language" required>
+                        <option value="">Select Language</option>
+                        <option value="en">English</option>
+                        <option value="hi">Hindi (हिन्दी)</option>
+                        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                        <option value="ta">Tamil (தமிழ்)</option>
+                        <option value="te">Telugu (తెలుగు)</option>
+                        <option value="ml">Malayalam (മലയാളം)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="originalName">Song Name (Original Script)</label>
+                    <input type="text" id="originalName" name="originalName" placeholder="e.g., तुम ही हो or Tum Hi Ho" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="romanized">Romanized Name</label>
+                    <input type="text" id="romanized" name="romanized" placeholder="e.g., Tum Hi Ho" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="artist">Artist (Optional)</label>
+                    <input type="text" id="artist" name="artist" placeholder="e.g., Arijit Singh">
+                </div>
+
+                <div class="form-group">
+                    <label>Alternative Names (Optional)</label>
+                    <div class="alternatives-input">
+                        <input type="text" id="alternativeInput" placeholder="Add alternative name">
+                        <button type="button" class="add-alternative-btn" onclick="addAlternative()">Add</button>
+                    </div>
+                    <div id="alternativesList"></div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Upload Song</button>
+            </form>
+
+            <div class="upload-progress" id="uploadProgress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script>
+        let alternatives = [];
+        
+        document.getElementById('musicFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('fileSelected').textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                
+                // Try to extract song name from filename
+                const nameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
+                const cleanName = nameWithoutExt.replace(/_/g, ' ');
+                
+                if (!document.getElementById('romanized').value) {
+                    document.getElementById('romanized').value = cleanName;
+                }
+                if (!document.getElementById('originalName').value) {
+                    document.getElementById('originalName').value = cleanName;
+                }
+            }
+        });
+        
+        function addAlternative() {
+            const input = document.getElementById('alternativeInput');
+            const value = input.value.trim();
+            
+            if (value && !alternatives.includes(value)) {
+                alternatives.push(value);
+                updateAlternativesList();
+                input.value = '';
+            }
+        }
+        
+        function removeAlternative(index) {
+            alternatives.splice(index, 1);
+            updateAlternativesList();
+        }
+        
+        function updateAlternativesList() {
+            const list = document.getElementById('alternativesList');
+            list.innerHTML = alternatives.map((alt, index) => 
+                `<span class="alternative-tag">
+                    ${alt}
+                    <span class="remove" onclick="removeAlternative(${index})">×</span>
+                </span>`
+            ).join('');
+        }
+        
+        document.getElementById('alternativeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addAlternative();
+            }
+        });
+        
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('musicFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showStatus('Please select a music file', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('musicFile', file);
+            formData.append('language', document.getElementById('language').value);
+            formData.append('originalName', document.getElementById('originalName').value);
+            formData.append('romanized', document.getElementById('romanized').value);
+            formData.append('artist', document.getElementById('artist').value);
+            formData.append('alternatives', JSON.stringify(alternatives));
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const uploadProgress = document.getElementById('uploadProgress');
+            const progressFill = document.getElementById('progressFill');
+            
+            submitBtn.disabled = true;
+            uploadProgress.style.display = 'block';
+            
+            try {
+                const xhr = new XMLHttpRequest();
+                
+                xhr.upload.addEventListener('progress', function(e) {
+                    if (e.lengthComputable) {
+                        const percentComplete = (e.loaded / e.total) * 100;
+                        progressFill.style.width = percentComplete + '%';
+                        progressFill.textContent = Math.round(percentComplete) + '%';
+                    }
+                });
+                
+                xhr.addEventListener('load', function() {
+                    if (xhr.status === 200) {
+                        const response = JSON.parse(xhr.responseText);
+                        if (response.success) {
+                            showStatus('Song uploaded successfully!', 'success');
+                            setTimeout(() => {
+                                document.getElementById('uploadForm').reset();
+                                document.getElementById('fileSelected').textContent = '';
+                                alternatives = [];
+                                updateAlternativesList();
+                                uploadProgress.style.display = 'none';
+                                progressFill.style.width = '0%';
+                            }, 2000);
+                        } else {
+                            showStatus(response.error || 'Upload failed', 'error');
+                        }
+                    } else {
+                        showStatus('Upload failed', 'error');
+                    }
+                    submitBtn.disabled = false;
+                });
+                
+                xhr.addEventListener('error', function() {
+                    showStatus('Upload error occurred', 'error');
+                    submitBtn.disabled = false;
+                    uploadProgress.style.display = 'none';
+                });
+                
+                xhr.open('POST', '/api/upload');
+                xhr.send(formData);
+                
+            } catch (error) {
+                showStatus('Error: ' + error.message, 'error');
+                submitBtn.disabled = false;
+                uploadProgress.style.display = 'none';
+            }
+        });
+        
+        function showStatus(message, type) {
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message show ${type}`;
+            
+            setTimeout(() => {
+                statusMessage.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

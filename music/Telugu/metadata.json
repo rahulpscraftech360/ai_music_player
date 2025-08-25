@@ -1,0 +1,27 @@
+{
+  "పావురాలు": {
+    "romanized": "Paavuraalu",
+    "filename": "Paavuraalu.mp3",
+    "alternatives": ["Pavuraalu", "Paavuralu"]
+  },
+  "ఇంత సాకనైతే": {
+    "romanized": "Intha Saakanaite",
+    "filename": "Intha_Saakanaite.mp3",
+    "alternatives": ["Inta Saakanaite", "If This Much"]
+  },
+  "నువ్వొస్తానంటే": {
+    "romanized": "Nuvvostanante",
+    "filename": "Nuvvostanante.mp3",
+    "alternatives": ["Nuvvostanante Nenoddantana", "If You Come"]
+  },
+  "బుట్టబొమ్మ": {
+    "romanized": "Butta Bomma",
+    "filename": "Butta_Bomma.mp3",
+    "alternatives": ["Buttabomma", "Beautiful Doll"]
+  },
+  "సామి సామి": {
+    "romanized": "Saami Saami",
+    "filename": "Saami_Saami.mp3",
+    "alternatives": ["Sami Sami", "Lord Lord"]
+  }
+}
